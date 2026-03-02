@@ -1,0 +1,33 @@
+# Novel Spider Configuration
+
+spider:
+  delay: 1              # Request interval in seconds
+  timeout: 30           # Request timeout in seconds
+  retry: 3              # Number of retries on failure
+  concurrent: 1         # Number of concurrent requests
+  max_chapters: null    # Max chapters to download (null for unlimited)
+
+storage:
+  format:
+    - txt               # Save as plain text
+    - json              # Save as structured JSON
+  directory: ./novels   # Novel storage directory
+  progress_dir: ./progress  # Progress file directory
+  merge_txt: true       # Merge chapters into single TXT file
+
+log:
+  level: INFO           # Log level: DEBUG, INFO, WARNING, ERROR
+  directory: ./logs     # Log directory
+  console: true         # Also print to console
+
+# User agents for rotation
+user_agents:
+  - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  - "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+  - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Safari/605.1.15"
+
+# Proxy (optional)
+# proxy:
+#   http: http://127.0.0.1:7890
+#   https: http://127.0.0.1:7890

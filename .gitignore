@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project specific
+logs/*.log
+*.log
+novels/*.txt
+novels/*.json
+progress/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config (optional - uncomment if you want to ignore personal config)
+# config.yaml
