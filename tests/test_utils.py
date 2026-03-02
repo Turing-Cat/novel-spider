@@ -2,8 +2,9 @@
 Unit tests for utility functions
 """
 import unittest
-
+import os
 import sys
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from src.utils import safe_filename, format_chapter_title, truncate_text

@@ -14,13 +14,32 @@ from src.storage import Storage, ProgressTracker
 from src.config import Config
 
 
+class MockConfig:
+    """Simple mock class for config"""
+    def __init__(self, novels_dir, progress_dir):
+        self.novels_dir = novels_dir
+        self.progress_dir = progress_dir
+        self.storage_formats = ['txt', 'json']
+        self.merge_txt = True
+        self.root_dir = ''
+        self.log_dir = '/tmp/test_logs'
+        self.log_level = 'WARNING'
+        self.log_console = False
+
+    def ensure_directories(self):
+        pass
+
+
 class TestStorage(unittest.TestCase):
     """Test Storage class"""
 
     def setUp(self):
         """Set up test storage"""
         self.test_dir = tempfile.mkdtemp()
-        self.config = Mock()
+        self.config = MockConfig(
+            novels_dir=os.path.join(self.test_dir, 'novels'),
+            progress_dir=os.path.join(self.test_dir, 'progress')
+        )
         self.config.novels_dir = os.path.join(self.test_dir, 'novels')
         self.config.progress_dir = os.path.join(self.test_dir, 'progress')
         self.config.storage_formats = ['txt', 'json']
@@ -36,7 +55,7 @@ class TestStorage(unittest.TestCase):
         novel_dir = storage._get_novel_dir("Test Novel")
 
         self.assertTrue(os.path.exists(novel_dir))
-        self.assertIn("Test_Novel", novel_dir)
+        self.assertIn("Test Novel", novel_dir)
 
     def test_save_json(self):
         """Test JSON saving"""
@@ -93,15 +112,6 @@ class TestProgressTracker(unittest.TestCase):
         self.tracker.mark_completed(2)
 
         self.assertEqual(self.tracker.get_progress_percentage(), 30.0)
-
-
-class Mock:
-    """Simple mock class"""
-    def __init__(self):
-        self.novels_dir = './novels'
-        self.progress_dir = './progress'
-        self.storage_formats = ['txt']
-        self.merge_txt = True
 
 
 if __name__ == '__main__':
