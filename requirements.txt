@@ -13,3 +13,10 @@ chardet>=5.2.0
 
 # Progress bar (optional)
 tqdm>=4.66.0
+
+# Agent Reach - internet access tools
+agent-reach>=1.0.0
+feedparser>=6.0.0
+loguru>=0.7.0
+rich>=14.0.0
+yt-dlp>=2024.0
