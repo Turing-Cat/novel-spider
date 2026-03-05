@@ -1,121 +1,82 @@
-# Novel Spider
+# Novel Spider Pro
 
-A production-ready Python novel spider with configuration management, retry mechanisms, progress tracking, and multi-format storage.
+生产级小说爬虫，支持断点续传和多层解析策略。
 
-## Features
+## 特性
 
-- 🚀 **Retry Mechanism**: Automatic retry with exponential backoff
-- 📝 **Multi-format Storage**: Save novels as TXT or JSON
-- 📊 **Progress Tracking**: Resume from interruption
-- 🛡️ **Random User-Agent**: Rotate user agents to avoid blocking
-- ⚙️ **Configurable**: YAML-based configuration
-- 📋 **Logging**: Daily rotating logs with multiple levels
-- 🔌 **Extensible**: Easy to add new website parsers
+- **SQLite 存储**: 统一管理书籍、章节和进度
+- **断点续传**: 中断后可直接继续，不重复下载
+- **三层解析**: 定制规则 → Trafilatura → Jina API
+- **并发控制**: 智能请求限流
+- **多站点**: 易于扩展新网站支持
 
-## Installation
+## 安装
 
 ```bash
-# Clone repository
-git clone https://github.com/Turing-Cat/novel-spider.git
-cd novel-spider
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
 pip install -r requirements.txt
 ```
 
-## Usage
+## 使用
 
-```python
-from src.main import NovelSpiderApp
-from src.parsers import ExampleParser
+### 添加书籍
 
-# Create spider instance
-app = NovelSpiderApp()
-
-# Add a parser for your target website
-parser = ExampleParser("https://example.com/novel/12345")
-app.add_parser(parser)
-
-# Start crawling
-app.run()
+```bash
+python main.py add 55738
 ```
 
-## Configuration
+### 下载书籍
 
-Edit `config.yaml` to customize:
-
-```yaml
-spider:
-  delay: 1              # Request interval (seconds)
-  timeout: 30           # Request timeout
-  retry: 3              # Retry attempts
-  concurrent: 1         # Concurrent requests
-
-storage:
-  format: ['txt', 'json']
-  directory: ./novels
+```bash
+python main.py download 55738
 ```
 
-## Project Structure
+支持断点续传，中断后重新运行相同命令即可继续。
 
-```
-novel-spider/
-├── README.md
-├── requirements.txt
-├── config.yaml
-├── src/
-│   ├── __init__.py
-│   ├── main.py         # Application entry point
-│   ├── config.py       # Configuration loader
-│   ├── spider.py       # Spider base class
-│   ├── parsers.py      # Website parsers
-│   ├── storage.py      # File storage
-│   ├── logger.py       # Logging module
-│   └── utils.py        # Utility functions
-├── logs/
-├── novels/
-└── tests/
+### 导出书籍
+
+```bash
+python main.py export 55738 -o 输出文件.txt
 ```
 
-## Adding New Parsers
+### 查看列表
 
-1. Inherit from `BaseParser` in `parsers.py`
-2. Implement required methods:
-   - `get_novel_info()` - Get title, author, description
-   - `get_chapter_list()` - Get list of chapters
-   - `get_chapter_content()` - Get chapter content
-
-Example:
-
-```python
-from src.parsers import BaseParser
-from bs4 import BeautifulSoup
-
-class MyParser(BaseParser):
-    def get_novel_info(self):
-        soup = BeautifulSoup(self.fetch(self.url), 'html.parser')
-        return {
-            'title': soup.select_one('h1').text,
-            'author': soup.select_one('.author').text,
-        }
-
-    def get_chapter_list(self):
-        # Implementation
-        pass
-
-    def get_chapter_content(self, chapter_url):
-        # Implementation
-        pass
+```bash
+python main.py list
 ```
 
-## License
+### 查看详情
 
-MIT License
+```bash
+python main.py show 55738
+```
 
-## Disclaimer
+## 项目结构
 
-This tool is for personal use only. Please respect the terms of service of the target websites and copyright laws.
+```
+novel-spider-pro/
+├── config/          # 配置文件
+├── core/            # 核心组件
+├── sites/           # 站点实现
+├── models/          # 数据模型
+├── utils/           # 工具函数
+├── cli.py           # 命令行接口
+├── main.py          # 主入口
+└── data/            # 数据目录 (SQLite)
+```
+
+## 三层解析策略
+
+1. **定制规则**: 使用 CSS 选择器快速提取
+2. **Trafilatura**: 智能识别正文内容
+3. **Jina API**: 兜底方案，处理复杂页面
+
+## Docker
+
+```bash
+docker build -t novel-spider-pro .
+docker run -v $(pwd)/data:/app/data novel-spider-pro
+```
+
+## 许可
+
+仅供学习交流使用。

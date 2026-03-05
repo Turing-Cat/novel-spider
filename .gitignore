@@ -1,37 +1,30 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
+*.pyo
+*.pyd
 *.so
-.Python
-*.egg-info/
-dist/
-build/
-.eggs/
 
 # Virtual environments
-venv/
-ENV/
-env/
 .venv/
+venv/
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Project specific
-logs/*.log
-*.log
-novels/*.txt
-novels/*.json
-progress/
-
-# OS
+# OS/editor
 .DS_Store
-Thumbs.db
+.idea/
+.vscode/
 
-# Config (optional - uncomment if you want to ignore personal config)
-# config.yaml
+# Local runtime data
+*.log
+data/*.db
+data/*.sqlite
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
